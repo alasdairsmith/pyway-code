@@ -1,0 +1,41 @@
+[
+  {
+    "question": "Which of these Python data types are immutable?",
+    "choices": {
+      "A": "String",
+      "B": "Integer",
+      "C": "Tuple",
+      "D": "All of the above"
+    },
+    "answer": "D"
+  },
+  {
+    "question": "Which are valid ways of adding an item to a dictionary?",
+    "version": ">=3.9",
+    "choices": {
+      "A": "dict['key'] = 'value'",
+      "B": "dict.add('key', 'value')",
+      "C": "dict.update({'key': 'value'})",
+      "D": "dict | {'key': 'value'}"
+    },
+    "answer": ["A", "C", "D"]
+  },
+  {
+    "question": "Which function is used to output text to the screen/terminal?",
+    "choices": {
+      "A": "echo()",
+      "B": "display()",
+      "C": "print()",
+      "D": "output()"
+    },
+    "answer": "C"
+  },
+  {
+    "question": "Which of these is a valid Python IF statement?",
+    "choices": {
+      "A": "if username:\\n    print('Hello ' + username)\\nelse:\\n    print('Hello anonymous')",
+      "B": "if (username != None) {\\n    print('Hello ' + username)\\n} else {\\n    print('Hello anonymous')\\n}"
+    },
+    "answer": "A"
+  }
+]

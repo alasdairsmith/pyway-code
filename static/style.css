@@ -1,0 +1,18 @@
+main {
+  max-width: 40rem;
+  margin: 0 auto 0 auto;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  margin: 1em 0 1em 0;
+  border: thin solid #DDD;
+}
+
+.choice {
+  border: thin solid #DDD;
+  padding: 0.25em;
+  margin: 0.5em;
+  background-color: #FAFAFA;
+}

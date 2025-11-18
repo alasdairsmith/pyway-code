@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Pyway Code</title>
+    <link href="{{ url_for('static', path='/style.css') }}" rel="stylesheet">
+  </head>
+  <body>
+    <main id="app">
+      <h1>Pyway Code</h1>
+      <p>{{  question  }}</p>
+      <form @submit.prevent="submit">
+        <fieldset class="choices">
+        {% for key, value in choices.items() %}
+        <div class="choice">
+        <input type="radio" id="choice-{{ key }}" v-model="answer" name="answer" value="{{ key }}" />
+          <label for="choice-{{ key }}">{{ value|e }}</label>
+        </div>
+        {% endfor %}
+        </fieldset>
+        <button type="submit">Submit</button>
+      </form>
+
+      <section v-if="result">
+        <h2>Answer</h2>
+        <p v-if="result.correct">You answered correctly!</p>
+        <p v-else>Sorry, that&rsquo;s not quite right.</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+
+      createApp({
+        delimiters: ['{^','^}'],
+        data() {
+          return {
+            answer: 'A',
+            result: null
+          }
+        },
+        methods: {
+          async submit() {
+            try {
+              const response = await fetch('/question/{{ id }}/answer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({'text': this.answer})
+              })
+              const data = await response.json()
+              console.log(data)
+              this.result = data
+            } catch (error) {
+              console.error('Fetch error:', error);
+            }
+          }
+        }
+      }).mount('#app')
+    </script>
+  </body>
+</html>
